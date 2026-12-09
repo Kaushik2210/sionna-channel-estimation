@@ -1,0 +1,6 @@
+__pycache__/
+.venv/
+venv/
+*_quick.*
+.ipynb_checkpoints/
+.pytest_cache/

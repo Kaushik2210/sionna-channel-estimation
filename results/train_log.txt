@@ -1,0 +1,23 @@
+generated 8192+2048 slots in 51s
+parameters: 75,458
+epoch  1  train  -0.77 dB  val  -1.51 dB vs LS  (218s)
+epoch  2  train  -2.10 dB  val  -2.51 dB vs LS  (382s)
+epoch  3  train  -2.81 dB  val  -2.95 dB vs LS  (567s)
+epoch  4  train  -3.09 dB  val  -3.11 dB vs LS  (689s)
+epoch  5  train  -3.21 dB  val  -3.05 dB vs LS  (796s)
+epoch  6  train  -3.40 dB  val  -3.51 dB vs LS  (889s)
+epoch  7  train  -3.58 dB  val  -3.55 dB vs LS  (966s)
+epoch  8  train  -3.74 dB  val  -3.78 dB vs LS  (1043s)
+epoch  9  train  -3.80 dB  val  -3.81 dB vs LS  (1128s)
+epoch 10  train  -3.90 dB  val  -3.89 dB vs LS  (1230s)
+epoch 11  train  -3.97 dB  val  -3.91 dB vs LS  (1326s)
+epoch 12  train  -4.02 dB  val  -3.93 dB vs LS  (1394s)
+epoch 13  train  -4.06 dB  val  -4.05 dB vs LS  (1459s)
+epoch 14  train  -4.11 dB  val  -4.08 dB vs LS  (1552s)
+epoch 15  train  -4.17 dB  val  -4.10 dB vs LS  (1637s)
+epoch 16  train  -4.22 dB  val  -4.16 dB vs LS  (1725s)
+epoch 17  train  -4.25 dB  val  -4.19 dB vs LS  (1814s)
+epoch 18  train  -4.27 dB  val  -4.21 dB vs LS  (1901s)
+epoch 19  train  -4.30 dB  val  -4.23 dB vs LS  (1990s)
+epoch 20  train  -4.31 dB  val  -4.24 dB vs LS  (2085s)
+saved results/neural_estimator.pt
