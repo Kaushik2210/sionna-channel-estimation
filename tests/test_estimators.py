@@ -116,3 +116,11 @@ def test_trained_model_beats_ls_at_high_speed(fast_link):
     d = fast_link.batch(64, 10.0)
     h_nn, _ = est(d["y"], d["no"])
     assert nmse_db(h_nn, d["h"]) < nmse_db(d["h_ls"], d["h"]) - 1
+
+
+def test_load_model_infers_architecture(tmp_path):
+    m = NeuralEstimator(channels=16, blocks=2)
+    torch.save(m.state_dict(), tmp_path / "m.pt")
+    loaded = load_model(tmp_path / "m.pt")
+    assert loaded.inp[0].weight.shape[0] == 16
+    assert len(loaded.body) == 2

@@ -68,6 +68,8 @@ def main():
     p.add_argument("--epochs", type=int, default=20)
     p.add_argument("--batch", type=int, default=64)
     p.add_argument("--lr", type=float, default=2e-3)
+    p.add_argument("--channels", type=int, default=32)
+    p.add_argument("--blocks", type=int, default=4)
     p.add_argument("--quick", action="store_true")
     p.add_argument("--out", default=str(ROOT / "results" / "neural_estimator.pt"))
     a = p.parse_args()
@@ -84,7 +86,7 @@ def main():
     va = make_dataset(link, a.val)
     print(f"generated {a.train}+{a.val} slots in {time.time() - t0:.0f}s", flush=True)
 
-    model = NeuralEstimator().to(config.device)
+    model = NeuralEstimator(a.channels, a.blocks).to(config.device)
     print(f"parameters: {sum(p.numel() for p in model.parameters()):,}")
     opt = torch.optim.Adam(model.parameters(), lr=a.lr)
     steps = a.epochs * math.ceil(a.train / a.batch)

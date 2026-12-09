@@ -5,7 +5,7 @@ classic LS and LMMSE estimators and perfect CSI on a standard-compliant 5G NR
 PUSCH link over a 3GPP CDL channel, at walking speed and at 300 km/h.
 
 Built with [Sionna](https://github.com/NVlabs/sionna) 2.x (PyTorch). Runs on a
-laptop CPU; [`colab.ipynb`](colab.ipynb) runs the same thing on a free GPU.
+laptop CPU; [`colab.ipynb`](colab.ipynb) trains a bigger network on a free GPU.
 
 This is Phase 2 of my NVIDIA Aerial / 6G learning path, after
 [ofdm-from-scratch](https://github.com/Kaushik2210/ofdm-from-scratch) (NumPy
@@ -103,7 +103,7 @@ would probably close more of the LMMSE gap, but I have not tried it.
 pip install -r requirements.txt
 python train.py           # ~55 min on a 16-thread laptop CPU; --quick for a 1-minute check
 python evaluate.py        # figures + results/results.md; --quick for a short run
-python -m pytest -q       # 12 tests
+python -m pytest -q       # 13 tests
 ```
 
 Trained weights are in `results/neural_estimator.pt` (300 KB), so
@@ -117,7 +117,8 @@ nce/estimators.py   LMMSE (covariances from the channel), NeuralEstimator, Sionn
 train.py            dataset generation, training, error-variance calibration
 evaluate.py         NMSE and BLER curves, speed sweep, grid example
 tests/              link, estimator and receiver-integration checks
-colab.ipynb         the same on a Colab GPU
+colab.ipynb         bigger-network experiment on a Colab GPU (writes *_big results)
+GPU_SETUP.md        checklist for getting a GPU box for pyAerial (Phase 3)
 ```
 
 ## What I learned

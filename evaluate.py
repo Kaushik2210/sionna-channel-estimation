@@ -137,6 +137,7 @@ def table(title, xs, xlabel, curves, fmt):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--quick", action="store_true")
+    p.add_argument("--tag", default="", help="suffix for output files, e.g. _big")
     p.add_argument("--model", default=str(RESULTS / "neural_estimator.pt"))
     a = p.parse_args()
     config.seed = 7
@@ -163,7 +164,7 @@ def main():
     print("NMSE vs speed at 10 dB", flush=True)
     sweep = nmse_vs_speed(model, speed_sweep, 10.0, n_nmse, cov)
 
-    suffix = "_quick" if a.quick else ""
+    suffix = "_quick" if a.quick else a.tag
     RESULTS.mkdir(exist_ok=True)
     plot_curves(nmse, nmse_snrs, "channel estimate NMSE [dB]", RESULTS / f"nmse{suffix}.png")
     plot_curves(bler, bler_snrs, "block error rate (LDPC)", RESULTS / f"bler{suffix}.png", log=True)

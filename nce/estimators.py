@@ -111,7 +111,10 @@ class NeuralChannelEstimator:
 
 def load_model(path) -> NeuralEstimator:
     state = torch.load(path, map_location="cpu", weights_only=True)
-    model = NeuralEstimator()
+    # Infer the architecture from the weights so any trained size loads.
+    channels = state["inp.0.weight"].shape[0]
+    blocks = len({k.split(".")[1] for k in state if k.startswith("body.")})
+    model = NeuralEstimator(channels, blocks)
     # The calibration table's length is set by training, so size the buffers to match.
     model.calib_snr_db = torch.empty_like(state["calib_snr_db"])
     model.calib_mse = torch.empty_like(state["calib_mse"])
